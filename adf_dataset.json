@@ -1,0 +1,16 @@
+{
+  "name": "ds_cms_binary",
+  "properties": {
+    "linkedServiceName": {"referenceName": "ls_adls_managed_identity", "type": "LinkedServiceReference"},
+    "parameters": {"container": {"type": "String"}, "folder": {"type": "String"}, "file": {"type": "String"}},
+    "type": "Binary",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": {"value": "@dataset().container", "type": "Expression"},
+        "folderPath": {"value": "@dataset().folder", "type": "Expression"},
+        "fileName": {"value": "@dataset().file", "type": "Expression"}
+      }
+    }
+  }
+}
